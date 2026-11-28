@@ -1,0 +1,20 @@
+
+workflows:
+  study-ai-android:
+    name: Study AI APK
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+
+    scripts:
+      - name: Extract project
+        script: |
+          unzip -q Study_AI_Project.zip -d extracted
+
+      - name: Build Android APK
+        script: |
+          cd extracted/Study_AI/android
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          gradle assembleDebug
+
+    artifacts:
+      - extracted/Study_AI/android/app/build/outputs/apk/debug/app-debug.apk
